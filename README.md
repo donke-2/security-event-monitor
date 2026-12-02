@@ -51,6 +51,20 @@ sudo journalctl -t sudo -n 1 -o json --no-pager > linux-event.json
 
 Copy that file beside `client.py`, replacing the synthetic sample, and run the client again. Keep the local database and real log exports out of Git.
 
+## Run the tests
+
+From the project folder, install the dependencies and run pytest:
+
+```powershell
+py -m pip install -r requirements.txt
+py -m pip install pytest
+py -m pytest -q
+```
+
+`tests/test_collector.py` sends a sample event to `POST /events` using Flask’s test client. It checks for a `201 Created` response, then reads the SQLite row to verify the sender IP, hostname, event type, and full message. The test creates its own temporary database.
+
+OpenAI’s ChatGPT assisted in drafting the test.
+
 ## Planned features
 
 - Read Windows Event Log exports and map them to the same event fields.
