@@ -1,0 +1,6 @@
+*.db
+*.db-*
+linux-event.json
+windows-event.json
+__pycache__/
+.venv/
